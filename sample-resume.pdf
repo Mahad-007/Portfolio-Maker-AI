@@ -1,0 +1,82 @@
+
+John Doe
+Software Engineer | Full Stack Developer
+
+Contact:
+Email: john.doe@example.com
+Phone: (555) 123-4567
+GitHub: github.com/johndoe
+LinkedIn: linkedin.com/in/johndoe
+
+PROFESSIONAL SUMMARY
+Experienced Full Stack Developer with 5+ years of expertise in building scalable web applications.
+Passionate about creating elegant solutions to complex problems using modern technologies.
+Strong background in React, Node.js, and cloud infrastructure.
+
+EXPERIENCE
+
+Senior Software Engineer | Tech Corp Inc.
+January 2023 - Present | San Francisco, CA
+- Led development of microservices architecture serving 1M+ users
+- Implemented CI/CD pipelines reducing deployment time by 60%
+- Mentored junior developers and conducted code reviews
+- Built RESTful APIs using Node.js and Express
+- Designed and deployed React-based admin dashboard
+
+Full Stack Developer | StartupXYZ
+June 2020 - December 2022 | Remote
+- Developed e-commerce platform handling $2M+ in annual revenue
+- Integrated payment systems (Stripe, PayPal)
+- Optimized database queries improving response time by 40%
+- Implemented real-time features using WebSockets
+- Created responsive UI components with React and Tailwind CSS
+
+Junior Developer | WebSolutions
+January 2019 - May 2020 | New York, NY
+- Built customer-facing web applications
+- Collaborated with design team on UI/UX improvements
+- Maintained legacy codebases and fixed bugs
+- Participated in agile development process
+
+TECHNICAL SKILLS
+
+Languages: JavaScript, TypeScript, Python, SQL, HTML, CSS
+Frontend: React, Next.js, Vue.js, Tailwind CSS, Material-UI
+Backend: Node.js, Express, FastAPI, Django, GraphQL
+Databases: PostgreSQL, MongoDB, Redis, MySQL
+Cloud: AWS, Google Cloud, Vercel, Netlify
+Tools: Git, Docker, Kubernetes, Jest, Playwright
+
+PROJECTS
+
+Portfolio Generator
+- Automated portfolio website generator using AI
+- Tech: React, TypeScript, Node.js, Gemini AI
+- Features: Resume parsing, template generation, ZIP export
+
+Real-Time Chat Application
+- WebSocket-based chat with authentication
+- Tech: React, Socket.io, Node.js, MongoDB
+- Features: Private messaging, file sharing, notifications
+
+E-Commerce Dashboard
+- Admin dashboard for managing online store
+- Tech: Next.js, PostgreSQL, Stripe API
+- Features: Analytics, inventory management, order processing
+
+EDUCATION
+
+Bachelor of Science in Computer Science
+State University, 2015 - 2019
+GPA: 3.8/4.0
+
+CERTIFICATIONS
+
+AWS Certified Solutions Architect - Associate
+Issued: March 2023
+
+Google Cloud Professional Developer
+Issued: November 2022
+
+MongoDB Certified Developer
+Issued: June 2021
