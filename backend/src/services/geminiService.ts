@@ -102,6 +102,9 @@ export class GeminiService {
 
       const portfolioData: PortfolioData = JSON.parse(jsonMatch[0]);
 
+      // Sanitize the data to remove any markdown formatting
+      this.sanitizePortfolioData(portfolioData);
+
       // Validate the extracted data
       this.validatePortfolioData(portfolioData);
 
@@ -128,7 +131,7 @@ OUTPUT STRUCTURE (return ONLY valid JSON, no markdown or explanations):
     "firstName": "First Name",
     "lastName": "Last Name",
     "title": "Professional Title/Role",
-    "tagline": "Brief tagline (3-5 words like 'Building Intelligent Solutions')",
+    "tagline": "Brief plain text tagline (3-5 words, NO markdown/asterisks, proper spacing, like 'Building Intelligent Solutions' or 'Leading AI & Full-Stack Innovation')",
     "subtitle": "Professional summary (2-3 sentences)",
     "email": "email@example.com",
     "github": "https://github.com/username (or empty string if not found)",
@@ -226,11 +229,68 @@ CRITICAL INSTRUCTIONS:
 9. Categories for skills: Use frontend, backend, ai-ml, generative-ai, mobile, web3
 10. Extract ALL experience, projects, and certificates from the resume
 11. Keep descriptions concise but informative
+12. NEVER use markdown formatting (**, __, *, _) in any text fields - use PLAIN TEXT ONLY with proper spacing
+13. Ensure proper spacing in taglines (use '&' with spaces around it, not '&' without spaces)
 
 RESUME TEXT:
 ${resumeText}
 
 Return the JSON now:`;
+  }
+
+  /**
+   * Sanitize portfolio data by removing markdown formatting and fixing spacing
+   */
+  private sanitizePortfolioData(data: PortfolioData): void {
+    const sanitizeText = (text: string): string => {
+      return text
+        // Remove markdown bold/italic markers
+        .replace(/\*\*(.+?)\*\*/g, '$1')
+        .replace(/__(.+?)__/g, '$1')
+        .replace(/\*(.+?)\*/g, '$1')
+        .replace(/_(.+?)_/g, '$1')
+        // Fix spacing around special characters
+        .replace(/([a-zA-Z])&([a-zA-Z])/g, '$1 & $2')
+        .replace(/([a-zA-Z])-([a-zA-Z])/g, '$1 $2')
+        // Clean up multiple spaces
+        .replace(/\s+/g, ' ')
+        .trim();
+    };
+
+    // Sanitize personal info
+    if (data.personalInfo) {
+      data.personalInfo.tagline = sanitizeText(data.personalInfo.tagline);
+      data.personalInfo.title = sanitizeText(data.personalInfo.title);
+      data.personalInfo.subtitle = sanitizeText(data.personalInfo.subtitle);
+    }
+
+    // Sanitize bio paragraphs
+    if (data.about?.bio) {
+      data.about.bio = data.about.bio.map(sanitizeText);
+    }
+
+    // Sanitize experience descriptions
+    if (data.experience) {
+      data.experience.forEach(exp => {
+        exp.description = sanitizeText(exp.description);
+        exp.achievements = exp.achievements.map(sanitizeText);
+      });
+    }
+
+    // Sanitize project descriptions
+    if (data.projects) {
+      data.projects.forEach(project => {
+        project.description = sanitizeText(project.description);
+        project.features = project.features.map(sanitizeText);
+      });
+    }
+
+    // Sanitize certificate descriptions
+    if (data.certificates) {
+      data.certificates.forEach(cert => {
+        cert.description = sanitizeText(cert.description);
+      });
+    }
   }
 
   /**
